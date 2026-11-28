@@ -21,6 +21,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 		UITableView.appearance().backgroundColor = .secondarySystemGroupedBackground
 		#endif
 		
+		window.tintColor = UIColor(red: 0.6, green: 0.2, blue: 0.8, alpha: 1.0)
 		window.rootViewController = controller
 		window.makeKeyAndVisible()
 		self.window = window

@@ -487,7 +487,7 @@
 				DEPLOYMENT_POSTPROCESSING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Loader/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = palera1n;
+				INFOPLIST_KEY_CFBundleDisplayName = Lipn0z;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
@@ -506,7 +506,7 @@
 					"$(PROJECT_DIR)/Loader/Supporting\\\\\\ Files",
 				);
 				MARKETING_VERSION = 3.1;
-				PRODUCT_BUNDLE_IDENTIFIER = in.palera.loader;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lipn0z.loader;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRIP_INSTALLED_PRODUCT = NO;
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator";
@@ -536,7 +536,7 @@
 				DEPLOYMENT_POSTPROCESSING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Loader/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = palera1n;
+				INFOPLIST_KEY_CFBundleDisplayName = Lipn0z;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
@@ -555,7 +555,7 @@
 					"$(PROJECT_DIR)/Loader/Supporting\\\\\\ Files",
 				);
 				MARKETING_VERSION = 3.1;
-				PRODUCT_BUNDLE_IDENTIFIER = in.palera.loader;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lipn0z.loader;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRIPFLAGS = "-rSTx";
 				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator";

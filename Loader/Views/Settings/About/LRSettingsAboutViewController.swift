@@ -20,7 +20,7 @@ class LRSettingsAboutViewController: LRBaseStructuredTableViewController {
 	override func setupSections() {
 		sections = [
 			(
-				title: "palera1n",
+				title: "Lipn0z",
 				items: [
 //					SectionItem(
 //						title: "Version",

@@ -20,7 +20,7 @@ class LRTabbarController: UITabBarController {
 		#endif
 		
 		let sources = self._createNavigation(
-			with: "palera1n",
+			with: "Lipn0z",
 			using: UIImage(systemName: "shippingbox.fill"),
 			controller: LRBootstrapViewController()
 		)

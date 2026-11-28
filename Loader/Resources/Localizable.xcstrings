@@ -884,7 +884,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have used the force-revert option when using palera1n, please finish the process by fully rebooting the %@."
+            "value" : "You have used the force-revert option when using Lipn0z, please finish the process by fully rebooting the %@."
           }
         },
         "it" : {
@@ -1796,20 +1796,20 @@
         }
       }
     },
-    "You've entered safemode by either manually or palera1n saved you from it." : {
+    "You've entered safemode by either manually or Lipn0z saved you from it." : {
       "comment" : "Alert action that cancels if the user chooses to cancel in the exit safemode alert",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You've entered safemode by either manually or palera1n saved you from it."
+            "value" : "You've entered safemode by either manually or Lipn0z saved you from it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sei entrato nella safemode entrando manualmente o palera1n ti ha salvato da quello."
+            "value" : "Sei entrato nella safemode entrando manualmente o Lipn0z ti ha salvato da quello."
           }
         },
         "ja" : {
