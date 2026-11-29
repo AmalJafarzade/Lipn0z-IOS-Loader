@@ -62,7 +62,10 @@ package: apple-include
 			-arch arm64 \
 			-sdk $(PLATFORM) \
 			-derivedDataPath $(P1_TMP) \
-			ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO
+			ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO \
+			CODE_SIGNING_ALLOWED=NO \
+			CODE_SIGN_IDENTITY="" \
+			CODE_SIGNING_REQUIRED=NO
 
 	mkdir -p _build/Payload
 	cp -R _build/Applications/*.app _build/Payload/$(PACKAGE_NAME).app
