@@ -18,62 +18,25 @@ class LRBootstrapViewController: LRBaseTableViewController {
 	private let _dataService = FetchService()
 	private let _dataURL = URL(string: LREnvironment.config_url())!
 	private var _refreshButton: UIBarButtonItem!
-	private var _gradientLayer: CAGradientLayer?
-	private var _headerView: UIView?
 
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		_setupHeader()
+		navigationItem.largeTitleDisplayMode = .never
 		_notifyUserIfCertainFlags()
 		_load()
 		_setupNavigation()
 	}
 
-	override func viewDidLayoutSubviews() {
-		super.viewDidLayoutSubviews()
-		_gradientLayer?.frame = view.bounds
-	}
-
-	private func _setupHeader() {
-		let header = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 180))
-
-		let iconSize: CGFloat = 60
-		let iconView = UIImageView(frame: CGRect(x: 0, y: 24, width: iconSize, height: iconSize))
+	private func _setupNavigation() {
+		let iconView = UIImageView(image: UIImage(named: "AppIcon"))
 		iconView.contentMode = .scaleAspectFit
-		iconView.image = UIImage(named: "AppIcon")
-		iconView.layer.cornerRadius = 14
+		iconView.frame = CGRect(x: 0, y: 0, width: 28, height: 28)
+		iconView.layer.cornerRadius = 6
 		iconView.layer.cornerCurve = .continuous
 		iconView.clipsToBounds = true
-		iconView.center.x = header.center.x
-		LipnozTheme.applyGlowEffect(to: iconView, radius: 16, opacity: 0.6)
-		header.addSubview(iconView)
+		LipnozTheme.applyGlowEffect(to: iconView, radius: 8, opacity: 0.4)
+		navigationItem.leftBarButtonItem = UIBarButtonItem(customView: iconView)
 
-		let titleLabel = UILabel()
-		titleLabel.text = "Lipn0z"
-		titleLabel.font = UIFont.systemFont(ofSize: 28, weight: .bold)
-		titleLabel.textColor = LipnozTheme.accentPurple
-		titleLabel.textAlignment = .center
-		titleLabel.frame = CGRect(x: 0, y: iconView.frame.maxY + 12, width: header.bounds.width, height: 34)
-		header.addSubview(titleLabel)
-
-		let subtitleLabel = UILabel()
-		subtitleLabel.text = "Jailbreak Loader"
-		subtitleLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-		subtitleLabel.textColor = LipnozTheme.accentPurple.withAlphaComponent(0.6)
-		subtitleLabel.textAlignment = .center
-		subtitleLabel.frame = CGRect(x: 0, y: titleLabel.frame.maxY + 4, width: header.bounds.width, height: 20)
-		header.addSubview(subtitleLabel)
-
-		let separator = UIView(frame: CGRect(x: 40, y: header.bounds.height - 1, width: header.bounds.width - 80, height: 1))
-		separator.backgroundColor = LipnozTheme.accentPurple.withAlphaComponent(0.2)
-		header.addSubview(separator)
-
-		header.backgroundColor = .clear
-		tableView.tableHeaderView = header
-		_headerView = header
-	}
-
-	private func _setupNavigation() {
 		_refreshButton = UIBarButtonItem(
 			barButtonSystemItem: .refresh,
 			target: self,
@@ -84,7 +47,7 @@ class LRBootstrapViewController: LRBaseTableViewController {
 		_activityIndicator.color = LipnozTheme.accentPurple
 		navigationItem.rightBarButtonItem = _refreshButton
 	}
-	
+
 	private func _beginRefreshing() {
 		_activityIndicator.startAnimating()
 		navigationItem.rightBarButtonItem = UIBarButtonItem(customView: _activityIndicator)
@@ -94,29 +57,29 @@ class LRBootstrapViewController: LRBaseTableViewController {
 		_activityIndicator.stopAnimating()
 		navigationItem.rightBarButtonItem = _refreshButton
 	}
-	
+
 	@objc private func _load() {
 		_beginRefreshing()
-		
+
 		_dataService.fetch<LRConfig>(from: _dataURL) { [weak self] (result: LRConfigHandler) in
 			guard let self = self else { return }
 
 			DispatchQueue.main.async {
 				self._endRefreshing()
-				
+
 				switch result {
 				case .success(let data):
 					self._data = data
 					self.tableView.reloadDataWithTransition(with: .transitionCrossDissolve, duration: 0.4)
-					
+
 					if data.content() == nil {
 						UIAlertController.showAlert(
-							self, 
-							title: "", 
+							self,
+							title: "",
 							message: .localized(
-								"Bootstrap, managers, and configuration is not available for current jailbreak type", 
+								"Bootstrap, managers, and configuration is not available for current jailbreak type",
 								arguments: UIDevice.current.palera1n.palerain_option_rootless ? "rootless" : "rootful"
-							), 
+							),
 							actions: [UIAlertAction(title: "OK", style: .cancel)]
 						)
 					}
@@ -126,10 +89,10 @@ class LRBootstrapViewController: LRBaseTableViewController {
 			}
 		}
 	}
-	
+
 	private func _notifyUserIfCertainFlags() {
 		var alertConfig: (title: String, message: String, buttonTitle: String, action: (() -> Void)?)?
-		
+
 		switch true {
 		case UIDevice.current.palera1n.palerain_option_force_revert:
 			alertConfig = (
@@ -167,12 +130,12 @@ class LRBootstrapViewController: LRBaseTableViewController {
 		default:
 			return
 		}
-		
+
 		if let config = alertConfig {
 			let action = UIAlertAction(title: config.buttonTitle, style: .default) { _ in
 				config.action?()
 			}
-			
+
 			UIAlertController.showAlertWithCancel(
 				self,
 				title: config.title,
@@ -181,12 +144,12 @@ class LRBootstrapViewController: LRBaseTableViewController {
 			)
 		}
 	}
-	
+
 	private func _showError(_ message: String) {
 		let retry = UIAlertAction(title: .localized("Retry"), style: .default) { [weak self] _ in
 			self?._load()
 		}
-		
+
 		UIAlertController.showAlertWithCancel(
 			self,
 			message: message,
@@ -200,11 +163,11 @@ extension LRBootstrapViewController {
 	override func numberOfSections(in tableView: UITableView) -> Int {
 		1
 	}
-	
+
 	override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 		_data?.content()?.managers.count ?? 0
 	}
-	
+
 	override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		let cell = tableView.dequeueReusableCell(withIdentifier: "Cell")!
 		let manager = _data?.content()?.managers[indexPath.row]
@@ -240,7 +203,7 @@ extension LRBootstrapViewController {
 
 		return cell
 	}
-	
+
 	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 		let manager = _data?.content()?.managers[indexPath.row]
 		guard let data = _data, let manager = manager else { return }
@@ -250,10 +213,10 @@ extension LRBootstrapViewController {
 			using: manager,
 			popoverUIView: tableView.cellForRow(at: indexPath)!
 		)
-		
+
 		tableView.deselectRow(at: indexPath, animated: true)
 	}
-	
+
 	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
 		_data?.footer_notice ?? nil
 	}
@@ -267,27 +230,27 @@ extension LRBootstrapViewController {
 		popoverUIView: UIView? = nil
 	) {
 		let managerInstalled = FileManager.default.fileExists(atPath: manager.filePath.relativePath)
-		
+
 		let alertTitle: String? = managerInstalled
 		? .localized("%@ is already installed.", arguments: manager.name)
 		: nil
-		
+
 		let installActionTitle: String = managerInstalled
 		? .localized("Reinstall %@", arguments: manager.name)
 		: .localized("Install %@", arguments: manager.name)
-		
+
 		var actions: [UIAlertAction] = []
-		
+
 		if managerInstalled {
 			actions.append(UIAlertAction(title: .localized("Open %@", arguments: manager.name), style: .default) { _ in
 				UIApplication.shared.openApplication(using: manager.filePath.relativePath)
 			})
 		}
-		
+
 		actions.append(UIAlertAction(title: installActionTitle, style: .default) { _ in
 			self._showStagedViewController(with: config, using: manager)
 		})
-		
+
 		UIAlertController.showAlertWithCancel(
 			self,
 			popoverUIView,
@@ -297,7 +260,7 @@ extension LRBootstrapViewController {
 			actions: actions
 		)
 	}
-	
+
 	private func _showStagedViewController(with config: LRConfig, using manager: LRManager) {
 		let controller = LRStagedViewController(
 			title: "Installing",
@@ -305,7 +268,7 @@ extension LRBootstrapViewController {
 			manager: manager,
 			shouldBootstrap: LREnvironment.shared.isBootstrapped == .not_bootstrapped
 		)
-		
+
 		let nav = UINavigationController(rootViewController: controller)
 		nav.modalPresentationStyle = .custom
 		nav.transitioningDelegate = self
