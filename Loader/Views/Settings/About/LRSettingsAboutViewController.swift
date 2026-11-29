@@ -15,17 +15,39 @@ class LRSettingsAboutViewController: LRBaseStructuredTableViewController {
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		title = .localized("Device Info")
+		_setupVersionHeader()
 	}
-	
+
+	private func _setupVersionHeader() {
+		let header = UIView(frame: CGRect(x: 0, y: 0, width: 320, height: 80))
+
+		let versionLabel = UILabel()
+		versionLabel.text = "Lipn0z v2.1"
+		versionLabel.font = UIFont.monospacedSystemFont(ofSize: 13, weight: .medium)
+		versionLabel.textColor = LipnozTheme.accentPurple.withAlphaComponent(0.7)
+		versionLabel.textAlignment = .center
+		versionLabel.frame = CGRect(x: 0, y: 20, width: header.bounds.width, height: 20)
+		versionLabel.autoresizingMask = [.flexibleWidth]
+		header.addSubview(versionLabel)
+
+		let buildLabel = UILabel()
+		buildLabel.text = "Educational Jailbreak Tool"
+		buildLabel.font = UIFont.systemFont(ofSize: 11, weight: .regular)
+		buildLabel.textColor = LipnozTheme.accentPurple.withAlphaComponent(0.4)
+		buildLabel.textAlignment = .center
+		buildLabel.frame = CGRect(x: 0, y: 42, width: header.bounds.width, height: 16)
+		buildLabel.autoresizingMask = [.flexibleWidth]
+		header.addSubview(buildLabel)
+
+		header.backgroundColor = .clear
+		tableView.tableHeaderView = header
+	}
+
 	override func setupSections() {
 		sections = [
 			(
 				title: "Lipn0z",
 				items: [
-//					SectionItem(
-//						title: "Version",
-//						subtitle: Bundle.appVersionShort
-//					),
 					SectionItem(
 						title: .localized("Type"),
 						subtitle: device.palera1n.palerain_option_rootless ? "Rootless" : "Rootful"

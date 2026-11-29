@@ -896,7 +896,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "palera1nを使用する際に強制復元オプションを使用した場合、デバイスを再起動してください。"
+            "value" : "Lipn0zを使用する際に強制復元オプションを使用した場合、デバイスを再起動してください。"
           }
         },
         "sq-AL" : {
@@ -908,7 +908,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你使用了palera1n中的--force-revert（強制還原）選項，請重新啟動裝置以完成這個程序。"
+            "value" : "你使用了Lipn0z中的--force-revert（強制還原）選項，請重新啟動裝置以完成這個程序。"
           }
         }
       }
@@ -1611,19 +1611,19 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "このloaderのバージョンは古すぎるため、予期せぬ問題が発生する可能性があります。最新版のpalera1nにアップデートすることをお勧めします。"
+            "value" : "このloaderのバージョンは古すぎるため、予期せぬ問題が発生する可能性があります。最新版のLipn0zにアップデートすることをお勧めします。"
           }
         },
         "sq-AL" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Versioni i Aplikacionit Loader eshte shume i vjeter dhe mund te kete probleme te papara. Ju rekomandojme qe ju te shkarkoni versionin me te ri te palera1n."
+            "value" : "Versioni i Aplikacionit Loader eshte shume i vjeter dhe mund te kete probleme te papara. Ju rekomandojme qe ju te shkarkoni versionin me te ri te Lipn0z."
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "此安裝程式版本太舊，可能發生問題。建議更新到最新版的palera1n。"
+            "value" : "此安裝程式版本太舊，可能發生問題。建議更新到最新版的Lipn0z。"
           }
         }
       }
@@ -1827,7 +1827,7 @@
         "zh-HK" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "你手動進入了安全模式或palera1n偵測到異常而進入安全模式。如要退出安全模式，請按「退出安全模式」 。"
+            "value" : "你手動進入了安全模式或Lipn0z偵測到異常而進入安全模式。如要退出安全模式，請按「退出安全模式」 。"
           }
         }
       }

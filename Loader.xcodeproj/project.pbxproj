@@ -45,6 +45,7 @@
 		AF966ACC2D8C6840001BA405 /* LRTabbarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF966AA42D8C6840001BA405 /* LRTabbarController.swift */; };
 		AF966ACD2D8C6840001BA405 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF966AA62D8C6840001BA405 /* AppDelegate.swift */; };
 		AF966ACE2D8C6840001BA405 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF966AA82D8C6840001BA405 /* SceneDelegate.swift */; };
+		A1B2C3D4E5F60002 /* LipnozTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60001 /* LipnozTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -93,6 +94,7 @@
 		AF966AA62D8C6840001BA405 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AF966AA72D8C6840001BA405 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AF966AA82D8C6840001BA405 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60001 /* LipnozTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LipnozTheme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -352,9 +354,18 @@
 				AF966A8A2D8C6840001BA405 /* Utilities */,
 				AF966AA52D8C6840001BA405 /* Views */,
 				AF966AA62D8C6840001BA405 /* AppDelegate.swift */,
+				A1B2C3D4E5F60003 /* Theme */,
 				AF966AA82D8C6840001BA405 /* SceneDelegate.swift */,
 			);
 			path = Loader;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60003 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60001 /* LipnozTheme.swift */,
+			);
+			path = Theme;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -465,6 +476,7 @@
 				AF966ACC2D8C6840001BA405 /* LRTabbarController.swift in Sources */,
 				AF966ACD2D8C6840001BA405 /* AppDelegate.swift in Sources */,
 				AF966ACE2D8C6840001BA405 /* SceneDelegate.swift in Sources */,
+				A1B2C3D4E5F60002 /* LipnozTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -12,28 +12,76 @@ import NimbleViewControllers
 // MARK: - Class
 class LRBootstrapViewController: LRBaseTableViewController {
 	typealias LRConfigHandler = Result<LRConfig, Error>
-	
+
 	private let _activityIndicator = UIActivityIndicatorView(style: .medium)
 	private var _data: LRConfig? = nil
 	private let _dataService = FetchService()
 	private let _dataURL = URL(string: LREnvironment.config_url())!
 	private var _refreshButton: UIBarButtonItem!
+	private var _gradientLayer: CAGradientLayer?
+	private var _headerView: UIView?
 
 	override func viewDidLoad() {
 		super.viewDidLoad()
+		_setupHeader()
 		_notifyUserIfCertainFlags()
 		_load()
 		_setupNavigation()
 	}
-	
+
+	override func viewDidLayoutSubviews() {
+		super.viewDidLayoutSubviews()
+		_gradientLayer?.frame = view.bounds
+	}
+
+	private func _setupHeader() {
+		let header = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 180))
+
+		let iconSize: CGFloat = 60
+		let iconView = UIImageView(frame: CGRect(x: 0, y: 24, width: iconSize, height: iconSize))
+		iconView.contentMode = .scaleAspectFit
+		iconView.image = UIImage(named: "AppIcon")
+		iconView.layer.cornerRadius = 14
+		iconView.layer.cornerCurve = .continuous
+		iconView.clipsToBounds = true
+		iconView.center.x = header.center.x
+		LipnozTheme.applyGlowEffect(to: iconView, radius: 16, opacity: 0.6)
+		header.addSubview(iconView)
+
+		let titleLabel = UILabel()
+		titleLabel.text = "Lipn0z"
+		titleLabel.font = UIFont.systemFont(ofSize: 28, weight: .bold)
+		titleLabel.textColor = LipnozTheme.accentPurple
+		titleLabel.textAlignment = .center
+		titleLabel.frame = CGRect(x: 0, y: iconView.frame.maxY + 12, width: header.bounds.width, height: 34)
+		header.addSubview(titleLabel)
+
+		let subtitleLabel = UILabel()
+		subtitleLabel.text = "Jailbreak Loader"
+		subtitleLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+		subtitleLabel.textColor = LipnozTheme.accentPurple.withAlphaComponent(0.6)
+		subtitleLabel.textAlignment = .center
+		subtitleLabel.frame = CGRect(x: 0, y: titleLabel.frame.maxY + 4, width: header.bounds.width, height: 20)
+		header.addSubview(subtitleLabel)
+
+		let separator = UIView(frame: CGRect(x: 40, y: header.bounds.height - 1, width: header.bounds.width - 80, height: 1))
+		separator.backgroundColor = LipnozTheme.accentPurple.withAlphaComponent(0.2)
+		header.addSubview(separator)
+
+		header.backgroundColor = .clear
+		tableView.tableHeaderView = header
+		_headerView = header
+	}
+
 	private func _setupNavigation() {
 		_refreshButton = UIBarButtonItem(
 			barButtonSystemItem: .refresh,
 			target: self,
 			action: #selector(self._load)
 		)
-		
+
 		_activityIndicator.hidesWhenStopped = true
+		_activityIndicator.color = LipnozTheme.accentPurple
 		navigationItem.rightBarButtonItem = _refreshButton
 	}
 	
@@ -97,7 +145,7 @@ class LRBootstrapViewController: LRBaseTableViewController {
 		case UIDevice.current.palera1n.palerain_option_failure || UIDevice.current.palera1n.palerain_option_safemode:
 			alertConfig = (
 				title: "",
-				message: .localized("You've entered safemode by either manually or palera1n saved you from it."),
+				message: .localized("You've entered safemode by either manually or Lipn0z saved you from it."),
 				buttonTitle: .localized("Exit"),
 				action: {
 					self.blackOutController {
@@ -160,23 +208,36 @@ extension LRBootstrapViewController {
 	override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
 		let cell = tableView.dequeueReusableCell(withIdentifier: "Cell")!
 		let manager = _data?.content()?.managers[indexPath.row]
-		
+
 		cell.accessoryType = .disclosureIndicator
-		
+		cell.backgroundColor = LipnozTheme.cardBg
+		cell.layer.cornerRadius = 12
+		cell.layer.cornerCurve = .continuous
+		cell.layer.borderWidth = 0.5
+		cell.layer.borderColor = LipnozTheme.accentPurple.withAlphaComponent(0.2).cgColor
+
+		let selectedBg = UIView()
+		selectedBg.backgroundColor = LipnozTheme.subtlePurple
+		cell.selectedBackgroundView = selectedBg
+
 		var content = cell.defaultContentConfiguration()
 		content.text = manager?.name
+		content.textProperties.color = .white
+		content.textProperties.font = .systemFont(ofSize: 16, weight: .semibold)
 		content = content.applyingSectionImage(UIImage(named: "unknown")!)
 		cell.contentConfiguration = content
-		
+
 		manager?.loadIconImage { image in
 			DispatchQueue.main.async {
 				var updatedContent = cell.defaultContentConfiguration()
 				updatedContent.text = manager?.name
+				updatedContent.textProperties.color = .white
+				updatedContent.textProperties.font = .systemFont(ofSize: 16, weight: .semibold)
 				updatedContent = updatedContent.applyingSectionImage(image)
 				cell.contentConfiguration = updatedContent
 			}
 		}
-		
+
 		return cell
 	}
 	

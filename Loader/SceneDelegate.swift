@@ -17,11 +17,36 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 		let controller = LRTabbarController()
 		
 		#if os(iOS)
-		UITableViewCell.appearance().backgroundColor = .tertiarySystemGroupedBackground
-		UITableView.appearance().backgroundColor = .secondarySystemGroupedBackground
+		window.overrideUserInterfaceStyle = .dark
+
+		let navBarAppearance = UINavigationBarAppearance()
+		navBarAppearance.configureWithOpaqueBackground()
+		navBarAppearance.backgroundColor = LipnozTheme.darkBg
+		navBarAppearance.titleTextAttributes = [
+			.foregroundColor: LipnozTheme.accentPurple,
+			.font: UIFont.systemFont(ofSize: 17, weight: .semibold)
+		]
+		navBarAppearance.largeTitleTextAttributes = [
+			.foregroundColor: LipnozTheme.accentPurple,
+			.font: UIFont.systemFont(ofSize: 34, weight: .bold)
+		]
+		UINavigationBar.appearance().standardAppearance = navBarAppearance
+		UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
+		UINavigationBar.appearance().compactAppearance = navBarAppearance
+		UINavigationBar.appearance().tintColor = LipnozTheme.accentPurple
+
+		let tabBarAppearance = UITabBarAppearance()
+		tabBarAppearance.configureWithOpaqueBackground()
+		tabBarAppearance.backgroundColor = LipnozTheme.darkBg.withAlphaComponent(0.95)
+		UITabBar.appearance().standardAppearance = tabBarAppearance
+		UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
+
+		UITableViewCell.appearance().backgroundColor = LipnozTheme.cardBg
+		UITableView.appearance().backgroundColor = LipnozTheme.darkBg
+		UITableView.appearance().separatorColor = LipnozTheme.accentPurple.withAlphaComponent(0.15)
 		#endif
-		
-		window.tintColor = UIColor(red: 0.6, green: 0.2, blue: 0.8, alpha: 1.0)
+
+		window.tintColor = LipnozTheme.accentPurple
 		window.rootViewController = controller
 		window.makeKeyAndVisible()
 		self.window = window
